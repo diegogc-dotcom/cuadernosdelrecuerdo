@@ -1,0 +1,14 @@
+[
+ {"slug":"la-escuela","src":"kdp1-01.png","titulo":"La escuela","pregunta":"¿Cómo era tu escuela? ¿Cuántos niños había en tu clase?"},
+ {"slug":"la-cartera-y-el-tintero","src":"kdp1-02.png","titulo":"La cartera y el tintero","pregunta":"¿Qué llevabas en la cartera? ¿Escribiste alguna vez con tintero?"},
+ {"slug":"saltar-a-la-comba","src":"kdp1-03.png","titulo":"Saltar a la comba","pregunta":"¿A qué jugabas en el recreo? ¿Te acuerdas de alguna canción de comba?"},
+ {"slug":"el-maestro","src":"kdp1-04.png","titulo":"El maestro","pregunta":"¿Cómo se llamaba tu maestro o maestra? ¿Era estricto?"},
+ {"slug":"aprender-a-leer","src":"kdp1-05.png","titulo":"Aprender a leer","pregunta":"¿Quién te enseñó a leer? ¿Qué libro recuerdas con cariño?"},
+ {"slug":"la-casa-del-pueblo","src":"kdp1-06.png","titulo":"La casa del pueblo","pregunta":"¿Cómo era la casa donde creciste? ¿Qué había alrededor?"},
+ {"slug":"la-cocina-de-lena","src":"kdp1-07.png","titulo":"La cocina de leña","pregunta":"¿Qué se cocinaba en tu casa? ¿Quién encendía la cocina por la mañana?"},
+ {"slug":"la-mesa-de-casa","src":"kdp1-08.png","titulo":"La mesa de casa","pregunta":"¿Qué se comía los domingos? ¿Cuál era tu plato favorito?"},
+ {"slug":"la-radio","src":"kdp1-09.png","titulo":"La radio","pregunta":"¿Qué escuchabais en la radio? ¿Recuerdas algún programa o canción?"},
+ {"slug":"la-primera-television","src":"kdp1-10.png","titulo":"La primera televisión","pregunta":"¿Cuándo llegó la televisión a tu casa? ¿Qué veíais en familia?"},
+ {"slug":"la-maquina-de-coser","src":"kdp1-11.png","titulo":"La máquina de coser","pregunta":"¿Quién cosía en tu casa? ¿Te hicieron alguna vez ropa a medida?"},
+ {"slug":"la-mesa-camilla","src":"kdp1-12.png","titulo":"La mesa camilla","pregunta":"¿Tenías mesa camilla con brasero? ¿Qué hacíais alrededor en invierno?"}
+]
