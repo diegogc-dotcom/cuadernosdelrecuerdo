@@ -3,7 +3,7 @@ import os, json, shutil, datetime, html
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
-DOMAIN = "https://cuadernosdelrecuerdo.com"
+DOMAIN = "https://cuadernosdelrecuerdo.pages.dev"
 TAG = "cuadernosrecuerdo-21"
 HOY = datetime.date.today().isoformat()
 FICHAS = json.load(open(os.path.join(ROOT, "fichas.json"), encoding="utf-8"))

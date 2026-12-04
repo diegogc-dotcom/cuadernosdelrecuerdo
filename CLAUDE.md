@@ -1,4 +1,4 @@
-# Cuadernos del Recuerdo (cuadernosdelrecuerdo.com)
+# Cuadernos del Recuerdo (cuadernosdelrecuerdo.pages.dev, sin dominio propio por ahora)
 
 Web de fichas gratis para colorear para personas mayores con láminas del libro KDP de Diego «Colorea y recuerda: la España de antes» (autor: Cuadernos del Recuerdo) y enlaces a sus libros en Amazon.
 
