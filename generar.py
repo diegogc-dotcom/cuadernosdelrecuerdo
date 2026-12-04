@@ -65,7 +65,7 @@ section.blk{padding:3rem 0;border-top:1px solid var(--borde)}
 .ficha p{margin:0;color:var(--suave);font-size:1.08rem}
 .ficha a.dl{margin-top:auto;align-self:flex-start;font-weight:700;background:var(--tinta);color:#fff;text-decoration:none;padding:.55rem 1rem;border-radius:10px}
 .ficha a.dl:hover{background:var(--teja)}
-.ficha a.dl.libro{background:var(--teja)}.ficha a.dl.libro:hover{background:var(--teja-osc)}
+.ficha a.dl.libro{background:var(--teja);display:block;align-self:stretch;text-align:center;white-space:normal;font-size:1rem;padding:.55rem .6rem}.ficha a.dl.libro:hover{background:var(--teja-osc)}
 .pack{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;background:var(--oliva);color:#fff;border-radius:20px;padding:1.5rem 1.8rem;margin-top:2rem}
 .pack h3{color:#fff;margin:0}.pack p{margin:.2rem 0 0;color:#eef3e6}
 .pack .btn{background:#fff;color:var(--oliva)!important}.pack .btn:hover{background:#ffe9c7}
