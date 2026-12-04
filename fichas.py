@@ -23,6 +23,7 @@ def centrado(d,y,txt,f,w,fill=(0,0,0)):
 def main():
     os.makedirs(OUT,exist_ok=True); pdfs=[]
     for i,fi in enumerate(FICHAS,1):
+        descargable = i <= 6  # solo 6 PDF gratis; las otras 6 solo vista previa
         im=Image.open(os.path.join(SRC,fi["src"])).convert("RGB")
         # vista previa web
         pv=im.copy(); pv.thumbnail((600,750)); pv.save(os.path.join(OUT,fi["slug"]+".webp"),quality=82)
@@ -34,7 +35,8 @@ def main():
         pg.paste(dib,((A4[0]-dib.width)//2,y)); y+=dib.height+40
         y=centrado(d,y,fi["pregunta"],font(SANSM,52),1100)
         d.text((60,1690),"Del libro «Colorea y recuerda: la España de antes» · Cuadernos del Recuerdo",font=font(SANSM,22),fill=(90,90,90))
-        p=os.path.join(OUT,fi["slug"]+".pdf"); pg.save(p,"PDF",resolution=150); pdfs.append(p)
+        if descargable:
+            p=os.path.join(OUT,fi["slug"]+".pdf"); pg.save(p,"PDF",resolution=150); pdfs.append(p)
     with zipfile.ZipFile(os.path.join(OUT,"fichas-colorear-mayores-espana-de-antes.zip"),"w",zipfile.ZIP_DEFLATED) as z:
         for p in pdfs: z.write(p,os.path.basename(p))
     print("ok",len(pdfs))

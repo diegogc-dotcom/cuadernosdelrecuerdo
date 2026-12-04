@@ -65,6 +65,7 @@ section.blk{padding:3rem 0;border-top:1px solid var(--borde)}
 .ficha p{margin:0;color:var(--suave);font-size:1.08rem}
 .ficha a.dl{margin-top:auto;align-self:flex-start;font-weight:700;background:var(--tinta);color:#fff;text-decoration:none;padding:.55rem 1rem;border-radius:10px}
 .ficha a.dl:hover{background:var(--teja)}
+.ficha a.dl.libro{background:var(--teja)}.ficha a.dl.libro:hover{background:var(--teja-osc)}
 .pack{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;background:var(--oliva);color:#fff;border-radius:20px;padding:1.5rem 1.8rem;margin-top:2rem}
 .pack h3{color:#fff;margin:0}.pack p{margin:.2rem 0 0;color:#eef3e6}
 .pack .btn{background:#fff;color:var(--oliva)!important}.pack .btn:hover{background:#ffe9c7}
@@ -110,12 +111,21 @@ def libro_cta(l, h="h3"):
 <a class="btn" href="{amazon(l['asin'])}" rel="sponsored nofollow noopener" target="_blank">Ver el libro en Amazon →</a>
 <p class="nota">El precio y la disponibilidad los indica Amazon en la ficha del libro.</p></div></div>"""
 
+GRATIS = 6  # fichas descargables; las otras 6 se ven pero están en el libro
+
+
+def boton(i, f):
+    if i < GRATIS:
+        return f'<a class="dl" href="/fichas/{f["slug"]}.pdf" download>Descargar PDF</a>'
+    return f'<a class="dl libro" href="{amazon(LIBROS[0]["asin"])}" rel="sponsored nofollow noopener" target="_blank">🔒 Está en el libro →</a>'
+
+
 def inicio():
     tarjetas = "".join(f"""<article class="ficha"><img src="/fichas/{f['slug']}.webp" alt="Dibujo para colorear: {f['titulo'].lower()}" width="600" height="750" loading="lazy">
-<div class="txt"><h3>{f['titulo']}</h3><p>{f['pregunta']}</p><a class="dl" href="/fichas/{f['slug']}.pdf" download>Descargar PDF</a></div></article>""" for f in FICHAS)
+<div class="txt"><h3>{f['titulo']}</h3><p>{f['pregunta']}</p>{boton(i, f)}</div></article>""" for i, f in enumerate(FICHAS))
     cuerpo = f"""<div class="wrap"><section class="hero"><div><h1>Fichas para colorear para personas mayores</h1>
 <p class="lead">Dibujos grandes de la España de antes, con una pregunta en cada ficha para recordar y conversar. Gratis, en PDF y listas para imprimir en A4.</p>
-<div class="acciones"><a class="btn" href="#fichas">Ver las 12 fichas gratis</a><a class="btn sec" href="/fichas/fichas-colorear-mayores-espana-de-antes.zip" download>Descargar todas</a></div>
+<div class="acciones"><a class="btn" href="#fichas">Ver las fichas gratis</a><a class="btn sec" href="/fichas/fichas-colorear-mayores-espana-de-antes.zip" download>Descargar las 6 gratis</a></div>
 <ul class="chips"><li>Trazo grueso</li><li>Letra grande</li><li>Sin registro</li></ul></div>
 <img src="/portada-colorea-y-recuerda.webp" alt="Pareja de abuelos coloreando juntos un libro en una cocina antigua" width="700" height="612"></section></div>
 <section class="blk"><div class="wrap"><h2>Cómo usarlas</h2><div class="pasos">
@@ -123,9 +133,9 @@ def inicio():
 <div class="paso"><h3>Colorea sin prisas</h3><p>Lápices gruesos o rotuladores de punta ancha. No hay que acabar la ficha en un día.</p></div>
 <div class="paso"><h3>Conversa</h3><p>Lee en voz alta la pregunta de abajo y deja que salgan las historias. Esa es la mejor parte.</p></div>
 </div></div></section>
-<section class="blk" id="fichas"><div class="wrap"><h2>Las 12 fichas gratis</h2><p>Son láminas de nuestro libro <a href="/libros/">«Colorea y recuerda: la España de antes»</a>: la escuela, la casa, la cocina, la radio, la mesa camilla…</p>
+<section class="blk" id="fichas"><div class="wrap"><h2>Fichas para colorear: 6 gratis para imprimir</h2><p>Puedes descargar e imprimir gratis las 6 primeras; las otras 6 son una muestra del libro. Todas son láminas de nuestro libro <a href="/libros/">«Colorea y recuerda: la España de antes»</a>: la escuela, la casa, la cocina, la radio, la mesa camilla…</p>
 <div class="grid">{tarjetas}</div>
-<div class="pack"><div><h3>Todas las fichas en un solo archivo</h3><p>12 PDF en A4 listos para imprimir, en un ZIP.</p></div><a class="btn" href="/fichas/fichas-colorear-mayores-espana-de-antes.zip" download>Descargar el pack</a></div></div></section>
+<div class="pack"><div><h3>Las 6 fichas gratis en un solo archivo</h3><p>6 PDF en A4 listos para imprimir, en un ZIP.</p></div><a class="btn" href="/fichas/fichas-colorear-mayores-espana-de-antes.zip" download>Descargar el pack</a></div></div></section>
 <section class="blk"><div class="wrap"><h2>¿Quieres las 50 escenas?</h2>{libro_cta(LIBROS[0])}</div></section>
 <section class="blk faq"><div class="wrap prose"><h2>Preguntas frecuentes</h2>
 <details><summary>¿Puedo usarlas en una residencia o centro de día?</summary><p>Sí. Puedes imprimirlas y fotocopiarlas para tus talleres y grupos. Solo pedimos que no se vendan ni se publiquen en otras webs.</p></details>
@@ -137,7 +147,7 @@ def inicio():
         {"@type": "Question", "name": "¿Puedo usarlas en una residencia o centro de día?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Puedes imprimirlas y fotocopiarlas para tus talleres y grupos. Solo pedimos que no se vendan ni se publiquen en otras webs."}},
         {"@type": "Question", "name": "¿Qué lápices van mejor?", "acceptedAnswer": {"@type": "Answer", "text": "Lápices de colores gruesos o triangulares, ceras blandas o rotuladores de punta ancha."}}]}
     return page("/", "Fichas para colorear para personas mayores gratis (PDF) · Cuadernos del Recuerdo",
-                "12 fichas gratis para colorear para personas mayores: dibujos grandes de la España de antes con una pregunta para recordar y conversar. PDF A4 para imprimir.",
+                "Fichas para colorear para personas mayores, 6 gratis para imprimir: dibujos grandes de la España de antes con una pregunta para recordar y conversar. PDF A4 para imprimir.",
                 cuerpo, ld)
 
 def taller():
@@ -145,7 +155,7 @@ def taller():
     cuerpo = f"""<div class="wrap prose" style="padding:1.5rem 1.25rem 3rem"><h1>Cómo organizar un taller de memoria con fichas para colorear</h1>
 <p class="lead" style="font-size:1.35rem;color:var(--suave)">Una guía práctica para residencias, centros de día y familias: cómo preparar una sesión de colorear y conversar sobre la vida de antes, paso a paso.</p>
 <div class="caja">Esta guía describe una actividad de ocio y conversación. No sustituye la valoración ni las indicaciones del equipo profesional que acompaña a cada persona.</div>
-<h2>Qué se necesita</h2><ul><li>Una ficha impresa por persona (en A4, a una cara). Puedes usar <a href="/#fichas">nuestras 12 fichas gratis</a>.</li>
+<h2>Qué se necesita</h2><ul><li>Una ficha impresa por persona (en A4, a una cara). Puedes usar <a href="/#fichas">nuestras fichas gratis</a>.</li>
 <li>Lápices gruesos, ceras blandas o rotuladores de punta ancha.</li><li>Una mesa bien iluminada y sillas cómodas con apoyabrazos.</li><li>Entre 40 y 60 minutos, y un grupo pequeño: de 4 a 8 personas funciona bien.</li></ul>
 <h2>La sesión, paso a paso</h2><ol>
 <li><strong>Bienvenida (5 min).</strong> Presenta el tema del día con una frase sencilla: «Hoy vamos a hablar de la escuela de cuando éramos pequeños».</li>
@@ -158,13 +168,13 @@ def taller():
 <li><strong>Respeta los recuerdos tristes:</strong> la escuela o la posguerra pueden traer recuerdos difíciles. Escucha, valida y cambia de tema con suavidad si hace falta.</li>
 <li><strong>Implica a la familia:</strong> enviar la ficha coloreada a casa con la pregunta de abajo es una forma fácil de que los nietos pregunten y escuchen.</li>
 <li><strong>Repite temas:</strong> volver a la misma escena otra semana no aburre; a menudo salen historias nuevas.</li></ul>
-<h2>Las 12 preguntas de las fichas gratis</h2><ul>{lista}</ul>
+<h2>Las preguntas de las fichas</h2><ul>{lista}</ul>
 <h2>Más material</h2><p>En nuestro libro <a href="/libros/">«Colorea y recuerda»</a> hay 50 escenas con su pregunta, y en «Sopa de letras y recuerda» 50 sopas de letras con letra muy grande sobre los mismos temas.</p>
 <div class="acciones"><a class="btn" href="/#fichas">Descargar las fichas gratis</a><a class="btn sec" href="/libros/">Ver los libros</a></div></div>"""
     ld = {"@context": "https://schema.org", "@type": "HowTo", "name": "Cómo organizar un taller de memoria con fichas para colorear",
           "totalTime": "PT50M", "step": [{"@type": "HowToStep", "name": n} for n in ["Bienvenida", "Elegir ficha", "Colorear", "Conversar", "Cierre"]]}
     return page("/taller-de-memoria-con-fichas/", "Taller de memoria con fichas para colorear: guía para residencias y centros de día",
-                "Cómo organizar una sesión de colorear y conversar con personas mayores: materiales, pasos, tiempos y consejos. Con 12 fichas gratis para imprimir.", cuerpo, ld)
+                "Cómo organizar una sesión de colorear y conversar con personas mayores: materiales, pasos, tiempos y consejos. Con fichas gratis para imprimir.", cuerpo, ld)
 
 def libros():
     cuerpo = f"""<div class="wrap" style="padding:1.5rem 1.25rem 3rem"><h1>Nuestros libros</h1>
