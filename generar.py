@@ -215,3 +215,36 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# Herramienta interactiva para una sola página ya generada.
+if __name__ == "__main__":
+    from pathlib import Path as _ToolPath
+    import re as _tool_re
+    _target = _ToolPath(DIST) / 'taller-de-memoria-con-fichas' / "index.html"
+    if _target.is_file():
+        _html = _target.read_text(encoding="utf-8")
+        _position = _tool_re.search(r"<h2[^>]*>\s*Qué se necesita", _html)
+        _widget = r'''<section id="util-cuadernosdelrecuerdo" aria-label="Organiza tu sesión de colorear"><style>
+#util-cuadernosdelrecuerdo{display:block;text-align:left;background:#fff;color:#203238;margin:28px auto;padding:clamp(16px,3vw,30px);border:1px solid #d5dddd;border-top:5px solid #844625;border-radius:16px;box-shadow:0 6px 24px #17272709}
+#util-cuadernosdelrecuerdo *{box-sizing:border-box}#util-cuadernosdelrecuerdo h2{color:#844625;font-size:clamp(1.3rem,3vw,1.7rem);margin:0 0 12px;line-height:1.2}
+#util-cuadernosdelrecuerdo p{color:#314349;line-height:1.55;margin:10px 0}
+#util-cuadernosdelrecuerdo .inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:14px;margin:18px 0}
+#util-cuadernosdelrecuerdo label{display:flex;flex-direction:column;justify-content:space-between;font-size:15px;line-height:1.4;font-weight:600;gap:6px;color:#243640}
+#util-cuadernosdelrecuerdo input{display:block;width:100%;min-width:0;padding:10px;border:1px solid #85999f;border-radius:8px;background:white;color:#14282e;font:inherit;font-size:17px}
+#util-cuadernosdelrecuerdo output{display:block;background:#844625;color:white;padding:16px;border-radius:12px;white-space:pre-line;line-height:1.6;font-size:16px}
+#util-cuadernosdelrecuerdo output::first-line{font-weight:bold;font-size:1.18em}
+#util-cuadernosdelrecuerdo button{cursor:pointer;background:white;color:#844625;border:1px solid currentColor;padding:9px 14px;border-radius:9px;font:inherit;font-weight:bold}
+#util-cuadernosdelrecuerdo small{color:#41535a;display:block;margin:14px 0;line-height:1.5}
+</style><h2>Organiza tu sesión de colorear</h2><p>Calcula el material para el grupo y reparte el tiempo disponible. Incluye las copias de reserva que quieras.</p><div class="inputs"><label>Participantes<input type="number" required min="1" max="500" step="1" value="8"></label><label>Fichas por persona<input type="number" required min="1" max="20" step="1" value="2"></label><label>Copias de reserva<input type="number" required min="0" max="100" step="1" value="2"></label><label>Duración (minutos)<input type="number" required min="15" max="240" step="1" value="45"></label></div>
+<output aria-live="polite"></output><small>Propuesta flexible. Imprime una ficha por cara y adapta el ritmo al grupo. Puedes dejar la segunda ficha para otro encuentro. Los valores iniciales son un ejemplo.</small><button type="button">Restablecer ejemplo</button>
+<script>(()=>{const box=document.currentScript.parentElement,inputs=[...box.querySelectorAll('input')],out=box.querySelector('output')
+const fmt=(v,n=2)=>v.toLocaleString('es-ES',{minimumFractionDigits:n,maximumFractionDigits:n})
+function update(){const bad=inputs.find(x=>!x.validity.valid)
+out.textContent=bad?'Revisa '+bad.parentElement.textContent+' (de '+bad.min+' a '+bad.max+(bad.step==='1'?', número entero':'')+').':(function([p,f,r,t]){
+ const a=Math.round(t*.15),b=Math.round(t*.55)
+ return [(p*f+r)+' hojas A4 para '+p+' participantes','Acogida: '+a+' min · Colorear: '+b+' min · Conversar y cerrar: '+(t-a-b)+' min.','Pregunta para abrir la conversación: ¿qué color te recuerda a un lugar especial?']
+})(inputs.map(x=>x.valueAsNumber),fmt).join('\n')}
+box.addEventListener('input',update);box.querySelector('button').onclick=()=>{inputs.forEach(x=>x.value=x.defaultValue);update()};update()})()</script></section>'''
+        if _position and 'id="util-cuadernosdelrecuerdo"' not in _html:
+            _target.write_text(_html[:_position.start()] + _widget + _html[_position.start():], encoding="utf-8")
